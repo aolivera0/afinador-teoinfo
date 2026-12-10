@@ -22,9 +22,9 @@ from comun import DATOS, cargar_afinaciones
 
 REPETICIONES = 3
 # (instrumento, afinación, cadena de referencia)
-SESION = [("guitarra", "estandar", "sm57"), ("bajo", "estandar-4", "di"), ("ukelele", "estandar", "sm57")]
+SESION = [("guitarra", "estandar", "di"), ("bajo", "estandar-4", "di"), ("ukelele", "estandar", "condensador")]
 # Notas pisadas: (instrumento, cuerda, nota, midi, descripción)
-PISADAS = [("guitarra", 1, "A4", 69, "cuerda 1, traste 5 (comparación de timbre con ukelele_A4_c1)")]
+PISADAS = [("guitarra", 1, "A4", 69, "cuerda 1, traste 5; timbre frente a ukelele_A4_c1 con los archivos portatil")]
 COLUMNAS = [
     "archivo", "toma", "instrumento", "cuerda", "nota_esperada", "midi_esperado", "repeticion", "dispositivo",
     "detalle_captura", "guitartuna_nota", "guitartuna_cents", "datuner_nota", "datuner_cents", "datuner_hz",

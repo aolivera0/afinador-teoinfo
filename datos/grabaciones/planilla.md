@@ -10,7 +10,7 @@ Generada por `analisis/evaluacion/generar_planilla.py`. Protocolo completo en el
 - [ ] Anotar en `detalle_captura`: interfaz, distancia y posición de los micrófonos, ganancia
 
 
-## Guitarra · referencia `sm57` + `portatil`
+## Guitarra · referencia `di` + `portatil`
 
 | Toma | Nota | Cuerda | GuitarTuna | DaTuner | Hecha |
 |---|---|---|---|---|---|
@@ -50,7 +50,7 @@ Generada por `analisis/evaluacion/generar_planilla.py`. Protocolo completo en el
 | `bajo_G2_c1_r2` | G2 (al aire) | 1 |  |  | [ ] |
 | `bajo_G2_c1_r3` | G2 (al aire) | 1 |  |  | [ ] |
 
-## Ukelele · referencia `sm57` + `portatil`
+## Ukelele · referencia `condensador` + `portatil`
 
 | Toma | Nota | Cuerda | GuitarTuna | DaTuner | Hecha |
 |---|---|---|---|---|---|
@@ -67,10 +67,10 @@ Generada por `analisis/evaluacion/generar_planilla.py`. Protocolo completo en el
 | `ukelele_A4_c1_r2` | A4 (al aire) | 1 |  |  | [ ] |
 | `ukelele_A4_c1_r3` | A4 (al aire) | 1 |  |  | [ ] |
 
-## Guitarra · referencia `sm57` + `portatil`
+## Guitarra · referencia `di` + `portatil`
 
 | Toma | Nota | Cuerda | GuitarTuna | DaTuner | Hecha |
 |---|---|---|---|---|---|
-| `guitarra_A4_c1_r1` | A4 (cuerda 1, traste 5 (comparación de timbre con ukelele_A4_c1)) | 1 |  |  | [ ] |
-| `guitarra_A4_c1_r2` | A4 (cuerda 1, traste 5 (comparación de timbre con ukelele_A4_c1)) | 1 |  |  | [ ] |
-| `guitarra_A4_c1_r3` | A4 (cuerda 1, traste 5 (comparación de timbre con ukelele_A4_c1)) | 1 |  |  | [ ] |
+| `guitarra_A4_c1_r1` | A4 (cuerda 1, traste 5; timbre frente a ukelele_A4_c1 con los archivos portatil) | 1 |  |  | [ ] |
+| `guitarra_A4_c1_r2` | A4 (cuerda 1, traste 5; timbre frente a ukelele_A4_c1 con los archivos portatil) | 1 |  |  | [ ] |
+| `guitarra_A4_c1_r3` | A4 (cuerda 1, traste 5; timbre frente a ukelele_A4_c1 con los archivos portatil) | 1 |  |  | [ ] |
