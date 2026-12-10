@@ -183,12 +183,12 @@ Todos los CSV usan UTF-8, coma como separador, **punto** como separador decimal 
   | Código | Cadena de captura |
   |---|---|
   | `di` | Instrumento por línea a la entrada Hi-Z de la interfaz |
-  | `sm57` | Micrófono Shure SM57 a la interfaz |
+  | `condensador` | Micrófono de condensador a la interfaz (con alimentación fantasma si es XLR) |
   | `portatil` | Micrófono integrado del portátil |
   | `celular` | Micrófono del celular, con una app que grabe WAV sin compresión ni control automático de ganancia |
 
   Un código nuevo se agrega a esta tabla por PR antes de usarlo.
-- Ejemplos: `bajo_E1_c4_r2_di.wav` y `bajo_E1_c4_r2_portatil.wav` son la misma toma; `guitarra_A4_c1_r1_sm57.wav` es una nota pisada (cuerda 1, traste 5).
+- Ejemplos: `bajo_E1_c4_r2_di.wav` y `bajo_E1_c4_r2_portatil.wav` son la misma toma; `guitarra_A4_c1_r1_di.wav` es una nota pisada (cuerda 1, traste 5).
 
 ### 5.2 `datos/grabaciones/lecturas.csv`
 
@@ -200,7 +200,7 @@ archivo,toma,instrumento,cuerda,nota_esperada,midi_esperado,repeticion,dispositi
 
 - `toma` es el nombre del archivo sin `_dispositivo.wav`, por ejemplo `bajo_E1_c4_r2`.
 - `dispositivo` es el código de la tabla anterior.
-- `detalle_captura` es texto libre con lo que permita repetir la captura: modelo de la interfaz, distancia y posición del micrófono, ganancia. Por ejemplo: `Interfaz X, SM57 a 20 cm frente a la boca`.
+- `detalle_captura` es texto libre con lo que permita repetir la captura: modelo de la interfaz, distancia y posición del micrófono, ganancia. Por ejemplo: `Interfaz X, condensador a 25 cm apuntando al traste 12, ganancia 40 %`.
 - `audacity_hz` es propio de cada archivo, porque se mide sobre su espectro.
 
 ### 5.3 `datos/sinteticos/indice.csv`

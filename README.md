@@ -213,7 +213,7 @@ Si el viernes 4 los resultados no están completos, se recorta en este orden. Na
 Los detalles de nombres y columnas están en [`docs/contratos.md`](docs/contratos.md), sección 5.
 
 - **Dos cadenas a la vez.** Cada ejecución se graba al mismo tiempo con:
-  - **Referencia:** la interfaz de audio. El bajo va por línea a la entrada Hi-Z (`di`); la guitarra y el ukelele, con el SM57 (`sm57`).
+  - **Referencia:** la interfaz de audio. El bajo y la guitarra acústica van por línea a la entrada Hi-Z (`di`); el ukelele, con un micrófono de condensador (`condensador`).
   - **Uso real:** el micrófono del portátil (`portatil`) o del celular (`celular`), con una app que grabe WAV sin compresión ni control automático de ganancia.
 
   Así, entre los dos archivos de una toma solo cambia la captura.
@@ -221,10 +221,11 @@ Los detalles de nombres y columnas están en [`docs/contratos.md`](docs/contrato
 - **Nivel:** picos entre −12 y −6 dBFS, sin saturar.
 - **Lugar y posición:**
   - Cuarto silencioso.
-  - SM57 a distancia fija, por ejemplo 20 cm frente a la boca del instrumento. Cerca aparece el efecto de proximidad, que realza los graves.
+  - Condensador a distancia fija, unos 25 cm, apuntando hacia el traste 12 y no a la boca, que retumba. Es más sensible que un dinámico al ruido y a los reflejos del cuarto.
   - Portátil o celular a unos 30 cm.
   - Anotar todo en `detalle_captura`.
 - **Notas:** cada cuerda al aire de guitarra, bajo y ukelele, más algunas notas pisadas (incluida La4 en guitarra, 1.ª cuerda, traste 5). Tres repeticiones de unos 3 s por nota.
+- **Comparación de timbre:** la guitarra (`di`) y el ukelele (`condensador`) tienen referencias distintas, así que La4 se compara entre los archivos `portatil`, donde la cadena es la misma.
 - **Lectura de referencia:** en el mismo momento, anotar la lectura (nota y cents) de GuitarTuna y DaTuner. Si un solo celular no puede usar las dos apps a la vez, alternarlas por repetición y anotarlo. Para el bajo por línea, el celular debe oírlo por un amplificador o monitores.
 - **Nombres de archivo:** `instrumento_nota_cuerda_rep_dispositivo.wav`, por ejemplo `bajo_E1_c4_r2_di.wav` y `bajo_E1_c4_r2_portatil.wav` para la misma toma.
 - **Recorte:** cada archivo por separado, para que la nota empiece en $t \approx 0$.
