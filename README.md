@@ -227,8 +227,9 @@ Los detalles de nombres y columnas están en [`docs/contratos.md`](docs/contrato
 - **Notas:** cada cuerda al aire de guitarra, bajo y ukelele, más algunas notas pisadas (incluida La4 en guitarra, 1.ª cuerda, traste 5). Tres repeticiones de unos 3 s por nota.
 - **Comparación de timbre:** la guitarra (`di`) y el ukelele (`condensador`) tienen referencias distintas, así que La4 se compara entre los archivos `portatil`, donde la cadena es la misma.
 - **Lectura de referencia:** en el mismo momento, anotar la lectura (nota y cents) de GuitarTuna y DaTuner. Si un solo celular no puede usar las dos apps a la vez, alternarlas por repetición y anotarlo. Para el bajo por línea, el celular debe oírlo por un amplificador o monitores.
+- **Lectura sobre reproducción:** si no se anotó en vivo, se reproduce por monitores la toma de referencia ya cortada (`condensador` en instrumentos acústicos, `di` en el bajo) con [`lista_reproduccion.py`](analisis/evaluacion/lista_reproduccion.py), afinadores en modo cromático y volumen fijo, y se anota `lectura sobre reproducción de <dispositivo>` en `observaciones`. Todas las apps miden así la misma señal, pero pasa por el parlante, que atenúa los graves.
 - **Nombres de archivo:** `instrumento_nota_cuerda_rep_dispositivo.wav`, por ejemplo `bajo_E1_c4_r2_di.wav` y `bajo_E1_c4_r2_portatil.wav` para la misma toma.
-- **Recorte:** cada archivo por separado, para que la nota empiece en $t \approx 0$.
+- **Recorte:** cada archivo por separado, para que la nota empiece en $t \approx 0$. Si un bloque se grabó de corrido, [`cortar_tomas.py`](analisis/evaluacion/cortar_tomas.py) detecta los ataques, reconoce la nota de cada uno y escribe las tomas con sus nombres en todas las cadenas; los archivos de corrido van en `datos/grabaciones/crudas/`, que no se versiona.
 - **Control:** revisar en el espectrograma de Audacity que hay contenido armónico claro y que no hay saturación.
 
 ## Métricas

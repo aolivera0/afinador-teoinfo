@@ -32,3 +32,8 @@ analisis/resultados/tramos/
 
 # Señales sintéticas: se regeneran desde datos/sinteticos/indice.csv
 datos/sinteticos/*.wav
+
+# Grabaciones de corrido antes de cortarlas (se quedan en local)
+datos/grabaciones/crudas/
+# Pistas para leer los afinadores; se regeneran con lista_reproduccion.py
+datos/grabaciones/reproduccion/

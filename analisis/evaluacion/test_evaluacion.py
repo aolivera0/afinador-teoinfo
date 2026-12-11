@@ -14,6 +14,7 @@ import pytest
 import soundfile as sf
 
 from comun import cargar_parametros, cents, f_de_midi
+from cortar_tomas import cortar
 from indice_nsynth import filtrar, remuestrear
 from metricas import clasificar, resumen_por_nota, tabla_metricas
 from procesar_librosa import procesar_archivo
@@ -156,3 +157,22 @@ def test_remuestrear_conserva_la_frecuencia():
     assert len(y) == 48000
     espectro = np.abs(np.fft.rfft(y * np.hanning(len(y))))
     assert np.argmax(espectro) * 48000 / len(y) == pytest.approx(220, abs=1)
+
+
+# --- Corte de grabaciones de corrido -------------------------------------------
+
+def test_cortar_tomas_reconoce_notas_y_descarta_aplausos():
+    """Un golpe de ruido y tres notas: E2, A2 y otra vez E2, con silencio entre ellas."""
+    rng = np.random.default_rng(1)
+    silencio = 1e-4 * rng.standard_normal(int(1.0 * FS))
+    golpe = np.concatenate([0.8 * rng.standard_normal(int(0.03 * FS)), 1e-4 * rng.standard_normal(int(2.5 * FS))])
+    partes = [silencio, golpe, silencio]
+    for midi in (40, 45, 40):
+        partes += [tono_armonico(f_de_midi(midi), dur=3.0), silencio]
+    x = np.concatenate(partes)
+    senales = {"di": x, "portatil": 0.5 * x + 1e-3 * rng.standard_normal(len(x))}
+    tomas = cortar(senales, FS, "guitarra", "di")
+    assert [t["nota"] for t in tomas][0] is None
+    assert [t.get("toma") for t in tomas[1:]] == ["guitarra_E2_c6_r1", "guitarra_A2_c5_r1", "guitarra_E2_c6_r2"]
+    inicio_a2 = (1.0 + 2.53 + 1.0 + 3.0 + 1.0) * FS
+    assert abs(tomas[2]["inicio"] + 0.05 * FS - inicio_a2) < 0.01 * FS
