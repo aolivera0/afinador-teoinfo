@@ -312,3 +312,24 @@ def test_los_tres_metodos_dan_A4():
     assert _error_cents(f_hps, 440.0) < 2.0, f"HPS: {_error_cents(f_hps, 440.0):.2f} cents"
     assert f_yin is not None, "YIN no detectó A4"
     assert _error_cents(f_yin, 440.0) < 2.0, f"YIN: {_error_cents(f_yin, 440.0):.2f} cents"
+
+
+def test_procesar_wav_escribe_rms_y_entropia_en_tramos_inactivos(tmp_path):
+    """Contrato 5.5: rms_dbfs y entropia van en todos los tramos; f0 y claridad solo en los activos."""
+    import soundfile as sf
+    from afinador.procesar_wav import procesar_archivo
+
+    silencio = np.random.default_rng(3).standard_normal(FS) * 1e-4  # unos −80 dBFS
+    x = np.concatenate([silencio, _tono(220.0, duracion=1.5)])
+    ruta = tmp_path / "prueba.wav"
+    sf.write(ruta, x, FS, subtype="FLOAT")
+
+    df = procesar_archivo(ruta, "sinteticos", [N])
+    inactivos = df[df["activa"] == 0]
+    activos = df[df["activa"] == 1]
+    assert len(inactivos) > 0 and len(activos) > 0
+    assert np.isfinite(inactivos["rms_dbfs"]).all()
+    assert inactivos["entropia"].between(0, 1).all()
+    assert inactivos[["f0_hz", "claridad"]].isna().all().all()
+    tono = activos[(activos["metodo"] == "yin") & (activos["t_s"] > 1.2)]
+    assert len(tono) > 0 and tono["f0_hz"].notna().all()

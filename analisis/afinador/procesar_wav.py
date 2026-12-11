@@ -65,8 +65,8 @@ def procesar_archivo(ruta: Path, conjunto: str, Ns: list[int]) -> pd.DataFrame:
                 f0_hps, clar_hps = estimar_hps(frame, fs, p, entropia)
                 f0_yin, clar_yin = estimar_yin(frame, fs, p)
             else:
-                rms_dbfs = np.nan
-                entropia = np.nan
+                # rms_dbfs y entropia se escriben también en los tramos inactivos
+                # (contrato 5.5): hacen falta para calibrar la compuerta.
                 f0_fft = clar_fft = np.nan
                 f0_hps = clar_hps = np.nan
                 f0_yin = clar_yin = np.nan
