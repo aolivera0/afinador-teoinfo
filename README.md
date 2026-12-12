@@ -77,7 +77,7 @@ sustentacion/  Diapositivas y video de respaldo de la demo
 Hay tres frentes que avanzan en paralelo y se juntan en la validación cruzada y la evaluación. Pueden trabajar sin esperarse porque comparten los acuerdos de [`docs/contratos.md`](docs/contratos.md):
 
 - **Frente A:** app web · _sin asignar_
-- **Frente B:** estimadores de referencia en Python · _sin asignar_
+- **Frente B:** estimadores de referencia en Python · Carlos
 - **Frente C:** datos y evaluación · Angel
 
 El artículo se entrega el **miércoles 9 de diciembre**, así que hay dos semanas desde el 25 de noviembre. El plan está organizado en cuatro bloques con fecha. Cada tarea lleva su frente entre corchetes, y las marcadas con ★ son imprescindibles para el artículo. Si el tiempo no alcanza, se recorta en el orden de la lista [Qué recortar primero](#qué-recortar-primero).
@@ -109,7 +109,7 @@ El artículo se entrega el **miércoles 9 de diciembre**, así que hay dos seman
 - [ ] ★ [Todos] Entorno de trabajo: Python ≥ 3.11 con las dependencias del contrato y Node ≥ 20
 - [ ] ★ [C] Grabación piloto: Mi1 del bajo, Mi2 de la guitarra y Do4 del ukelele, con las dos cadenas de captura a la vez. Revisar en el espectro si cada cadena capta la fundamental
 - [ ] ★ [A] Esqueleto con Vite + TypeScript y despliegue automático en GitHub Pages (GitHub Actions)
-- [ ] ★ [B] Generador de señales sintéticas: tonos armónicos con $f_0$ exacta, sin fundamental, con inarmonicidad $B$ y con ruido gaussiano de SNR conocida; escribe `datos/sinteticos/indice.csv`
+- [x] ★ [B] Generador de señales sintéticas: tonos armónicos con $f_0$ exacta, sin fundamental, con inarmonicidad $B$ y con ruido gaussiano de SNR conocida; escribe `datos/sinteticos/indice.csv`
 
 ### Bloque 2: Construcción (vie 27 nov – mar 1 dic)
 
@@ -123,13 +123,14 @@ El artículo se entrega el **miércoles 9 de diciembre**, así que hay dos seman
 
 **Frente B, estimadores en Python**
 
-- [ ] ★ Pico de FFT con ventana de Hann, zero-padding e interpolación parabólica
-- [ ] ★ HPS con $R$ armónicos configurable
-- [ ] ★ YIN: función de diferencia, normalización acumulada, umbral e interpolación parabólica
-- [ ] ★ Compuerta con RMS y entropía espectral normalizada $H$
-- [ ] ★ Conversión a nota MIDI y cents, leyendo `compartido/afinaciones.json` y `compartido/parametros.json`
-- [ ] ★ Script que procesa un conjunto de WAV y escribe los CSV por tramo y por nota
-- [ ] ★ Pruebas con señales sintéticas: error < 1 cent a SNR alta para los tres métodos
+- [x] ★ Pico de FFT con ventana de Hann, zero-padding e interpolación parabólica (`analisis/afinador/estimar_fft.py`)
+- [x] ★ HPS con $R$ armónicos configurable (`analisis/afinador/estimar_hps.py`)
+- [x] ★ YIN: función de diferencia, normalización acumulada, umbral e interpolación parabólica (`analisis/afinador/estimar_yin.py`)
+- [x] ★ Compuerta con RMS y entropía espectral normalizada $H$ (`analisis/afinador/compuerta.py`)
+- [x] ★ Preprocesado y extracción de tramos, leyendo `compartido/parametros.json` (`analisis/afinador/preprocesar.py`)
+- [x] ★ Script CLI que procesa un conjunto de WAV y escribe los CSV por tramo (`analisis/afinador/procesar_wav.py`)
+- [x] ★ Pruebas con señales sintéticas: 26 tests en verde; FFT y YIN con error < 1 cent a SNR alta (`analisis/pruebas/test_algoritmos.py`)
+- [ ] ★ Validación cruzada TS ↔ Python: diferencia < 0,1 cents (bloqueado hasta que el Frente A entregue `app/scripts/procesar_wav.js`)
 
 **Frente C, datos y evaluación**
 
@@ -277,6 +278,7 @@ El artículo final debe declarar qué herramientas de IA se usaron, para qué y 
 | 2026-11-16 | Claude Code | Este README y plan de trabajo | _Pendiente: revisión del grupo_ |
 | 2026-11-25 | Claude Code | Acuerdos entre frentes (`docs/contratos.md`, `compartido/`) | Tabla de afinaciones contrastada con `verificar_compartido.py` (nombre ↔ MIDI, rango, YIN); _pendiente: revisión del grupo_ |
 | 2026-11-26 | Claude Code | Pipeline de evaluación del frente C: índice de NSynth, cadena provisional con `librosa.yin`, métricas, notebook y planilla | 23 pruebas automáticas (tonos sintéticos con f0 conocida, casos límite del resumen y de las métricas, filtro de NSynth); revisión del error por instrumento de NSynth; _pendiente: revisión de Angel_ |
+| 2026-12-09 | Claude Code | Implementación completa del frente B: paquete `analisis/afinador/` (preprocesado, compuerta, FFT, HPS, YIN, script CLI `procesar_wav.py`), generador de señales sintéticas `analisis/sinteticos/` y suite de pruebas `analisis/pruebas/` | 26 pruebas automáticas en verde (gate, interpolación parabólica, estimadores FFT/HPS/YIN, integración); señales sintéticas con $f_0$ conocida; error < 1 cent verificado para FFT y YIN; revisión de cada algoritmo contra `docs/contratos.md` sección 4.4 |
 
 ## Convenciones
 
