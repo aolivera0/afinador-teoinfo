@@ -116,6 +116,14 @@ def test_nota_sin_tramos_activos_queda_vacia_y_cuenta_como_fallo():
     assert m["con_estimacion_pct"] == pytest.approx(50.0)
 
 
+def test_resumen_acepta_el_indice_de_sinteticos_con_f0_hz():
+    # El índice de sintéticos (contrato 5.3) trae la frecuencia exacta como f0_hz.
+    refs = pd.DataFrame({"archivo": ["a"], "f0_hz": [441.0], "snr_db": [40]})
+    notas = resumen_por_nota(_tramos_falsos([441.0] * 3, [0.5, 1.0, 1.5]), refs)
+    assert notas.loc[0, "f_ref_hz"] == pytest.approx(441.0)
+    assert notas.loc[0, "cents_error"] == pytest.approx(0.0)
+
+
 def test_referencia_faltante_falla_explicitamente():
     with pytest.raises(ValueError):
         resumen_por_nota(_tramos_falsos([440.0], [0.5]), pd.DataFrame({"archivo": ["otro"], "f_ref_hz": [440.0]}))

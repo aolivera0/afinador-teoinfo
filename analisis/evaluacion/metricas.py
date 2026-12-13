@@ -40,9 +40,12 @@ def resumen_por_nota(tramos: pd.DataFrame, referencias: pd.DataFrame, p: dict | 
     """Una fila por (implementación, conjunto, archivo, método, N), como en el contrato 5.5.
 
     f0_hz es la mediana de los tramos activos con t entre ignorar_inicio_s e
-    ignorar_inicio_s + duracion_max_s. `referencias` debe tener 'archivo' y 'f_ref_hz'.
+    ignorar_inicio_s + duracion_max_s. `referencias` debe tener 'archivo' y 'f_ref_hz' (o 'f0_hz', como el índice de sintéticos).
     """
     p = p or cargar_parametros()
+    if "f_ref_hz" not in referencias and "f0_hz" in referencias:
+        # El índice de sintéticos (contrato 5.3) llama f0_hz a la frecuencia exacta.
+        referencias = referencias.rename(columns={"f0_hz": "f_ref_hz"})
     t0 = p["evaluacion"]["ignorar_inicio_s"]
     t1 = t0 + p["evaluacion"]["duracion_max_s"]
 
