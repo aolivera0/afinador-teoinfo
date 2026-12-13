@@ -108,18 +108,18 @@ El artículo se entrega el **miércoles 9 de diciembre**, así que hay dos seman
 - [ ] ★ [Todos] Agregar a los tres como colaboradores del repositorio
 - [ ] ★ [Todos] Entorno de trabajo: Python ≥ 3.11 con las dependencias del contrato y Node ≥ 20
 - [ ] ★ [C] Grabación piloto: Mi1 del bajo, Mi2 de la guitarra y Do4 del ukelele, con las dos cadenas de captura a la vez. Revisar en el espectro si cada cadena capta la fundamental
-- [ ] ★ [A] Esqueleto con Vite + TypeScript y despliegue automático en GitHub Pages (GitHub Actions)
+- [x] ★ [A] Esqueleto con Vite + TypeScript y despliegue automático en GitHub Pages (GitHub Actions); falta activar Pages en el repositorio
 - [x] ★ [B] Generador de señales sintéticas: tonos armónicos con $f_0$ exacta, sin fundamental, con inarmonicidad $B$ y con ruido gaussiano de SNR conocida; escribe `datos/sinteticos/indice.csv`
 
 ### Bloque 2: Construcción (vie 27 nov – mar 1 dic)
 
 **Frente A, app web**
 
-- [ ] ★ Captura del micrófono con las restricciones de audio desactivadas y aviso si el navegador no las respeta
-- [ ] ★ `AudioWorklet` que acumula tramos de $N$ muestras con salto configurable
-- [ ] ★ Los tres estimadores en TypeScript siguiendo `docs/contratos.md`, sin esperar al frente B
-- [ ] ★ Nota y cents con suavizado por mediana; modo cromático
-- [ ] ★ Script en Node (`app/scripts/`) que procesa WAV con el código de la app y escribe los CSV por tramo
+- [x] ★ Captura del micrófono con las restricciones de audio desactivadas y aviso si el navegador no las respeta
+- [x] ★ `AudioWorklet` que acumula tramos de $N$ muestras con salto configurable
+- [x] ★ Los tres estimadores en TypeScript siguiendo `docs/contratos.md`, sin esperar al frente B (`app/src/dsp/`)
+- [x] ★ Nota y cents con suavizado por mediana; modo cromático
+- [x] ★ Script en Node (`app/scripts/procesar_wav.ts`) que procesa WAV con el código de la app y escribe los CSV por tramo
 
 **Frente B, estimadores en Python**
 
@@ -130,7 +130,7 @@ El artículo se entrega el **miércoles 9 de diciembre**, así que hay dos seman
 - [x] ★ Preprocesado y extracción de tramos, leyendo `compartido/parametros.json` (`analisis/afinador/preprocesar.py`)
 - [x] ★ Script CLI que procesa un conjunto de WAV y escribe los CSV por tramo (`analisis/afinador/procesar_wav.py`)
 - [x] ★ Pruebas con señales sintéticas: 26 tests en verde; FFT y YIN con error < 1 cent a SNR alta (`analisis/pruebas/test_algoritmos.py`)
-- [ ] ★ Validación cruzada TS ↔ Python: diferencia < 0,1 cents (bloqueado hasta que el Frente A entregue `app/scripts/procesar_wav.js`)
+- [ ] ★ Validación cruzada TS ↔ Python: diferencia < 0,1 cents (ver `analisis/evaluacion/validacion_cruzada.py`: YIN y HPS coinciden exactamente; falta corregir el borde de la FFT en Python)
 
 **Frente C, datos y evaluación**
 
@@ -148,8 +148,8 @@ El artículo se entrega el **miércoles 9 de diciembre**, así que hay dos seman
 
 **Frente A, completar la app**
 
-- [ ] ★ Modo por instrumento: lista de afinaciones y detección de cuerda con histéresis
-- [ ] ★ Interfaz: indicador de cents, nota, cuerda y estado afinado (±5 cents); usable en celular
+- [x] ★ Modo por instrumento: lista de afinaciones y detección de cuerda con histéresis
+- [x] ★ Interfaz: indicador de cents, nota, cuerda y estado afinado (±5 cents); usable en celular
 - [ ] Latencia hasta la primera lectura estable
 
 **Frente C con apoyo de B, resultados**
@@ -279,6 +279,7 @@ El artículo final debe declarar qué herramientas de IA se usaron, para qué y 
 | 2026-11-25 | Claude Code | Acuerdos entre frentes (`docs/contratos.md`, `compartido/`) | Tabla de afinaciones contrastada con `verificar_compartido.py` (nombre ↔ MIDI, rango, YIN); _pendiente: revisión del grupo_ |
 | 2026-11-26 | Claude Code | Pipeline de evaluación del frente C: índice de NSynth, cadena provisional con `librosa.yin`, métricas, notebook y planilla | 23 pruebas automáticas (tonos sintéticos con f0 conocida, casos límite del resumen y de las métricas, filtro de NSynth); revisión del error por instrumento de NSynth; _pendiente: revisión de Angel_ |
 | 2026-12-09 | Claude Code | Implementación completa del frente B: paquete `analisis/afinador/` (preprocesado, compuerta, FFT, HPS, YIN, script CLI `procesar_wav.py`), generador de señales sintéticas `analisis/sinteticos/` y suite de pruebas `analisis/pruebas/` | 26 pruebas automáticas en verde (gate, interpolación parabólica, estimadores FFT/HPS/YIN, integración); señales sintéticas con $f_0$ conocida; error < 1 cent verificado para FFT y YIN; revisión de cada algoritmo contra `docs/contratos.md` sección 4.4 |
+| 2026-12-12 | Claude Code | App web del frente A (`app/`): cadena en TypeScript (pasa altas, compuerta, FFT, HPS, YIN por FFT, nota y cuerda), interfaz, script de Node y `analisis/evaluacion/validacion_cruzada.py` | 23 pruebas en Vitest (coeficientes del pasa altas contra scipy, FFT contra la DFT directa, diferencia de YIN contra la suma directa, cadena en vivo igual al archivo completo); validación cruzada tramo a tramo contra el frente B en sintéticos, grabaciones y NSynth; prueba en el navegador con un tono simulado; _pendiente: prueba con micrófono real y revisión del grupo_ |
 
 ## Convenciones
 
