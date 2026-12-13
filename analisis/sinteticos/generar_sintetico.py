@@ -99,7 +99,7 @@ def guardar_y_registrar(
 
     existe = INDICE_CSV.exists()
     with INDICE_CSV.open("a", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=COLUMNAS_INDICE)
+        writer = csv.DictWriter(f, fieldnames=COLUMNAS_INDICE, lineterminator="\n")
         if not existe:
             writer.writeheader()
         writer.writerow(
