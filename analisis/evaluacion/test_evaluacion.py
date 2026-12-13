@@ -176,3 +176,25 @@ def test_cortar_tomas_reconoce_notas_y_descarta_aplausos():
     assert [t.get("toma") for t in tomas[1:]] == ["guitarra_E2_c6_r1", "guitarra_A2_c5_r1", "guitarra_E2_c6_r2"]
     inicio_a2 = (1.0 + 2.53 + 1.0 + 3.0 + 1.0) * FS
     assert abs(tomas[2]["inicio"] + 0.05 * FS - inicio_a2) < 0.01 * FS
+
+
+def test_validacion_cruzada_separa_los_bordes_de_la_fft():
+    from validacion_cruzada import comparar, cumple, unir
+
+    p = cargar_parametros()
+    fs = 48000.0
+    f_borde = np.ceil(2 * fs / 2048 * 4096 / fs) * fs / 4096  # primer bin del rango con N = 2048
+    base = dict(archivo="a", N=2048, activa=1)
+    py = pd.DataFrame([
+        {**base, "metodo": "yin", "tramo": 0, "f0_hz": 110.0},
+        {**base, "metodo": "fft", "tramo": 0, "f0_hz": 40.0},
+        {**base, "metodo": "hps", "tramo": 0, "f0_hz": 110.0},
+    ])
+    ts = py.copy()
+    ts.loc[1, "f0_hz"] = f_borde
+    ts.loc[0, "f0_hz"] = 110.0 * 2 ** (0.05 / 1200)
+    t = comparar(unir(py, ts), fs, p)
+    assert t.loc["fft", "sobre_umbral"] == 1 and t.loc["fft", "sobre_umbral_en_borde_fft"] == 1
+    assert t.loc["yin", "sobre_umbral"] == 0 and t.loc["yin", "dif_max_cents"] == pytest.approx(0.05, abs=1e-6)
+    assert not cumple(t)
+    assert cumple(t.drop(index="fft"))
