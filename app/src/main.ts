@@ -56,6 +56,8 @@ interface Estado {
   afinadas: Set<number>;
   ultimo: AnalisisTramo | null;
   lectura: number | null;
+  /** Último tramo con nota clara y la lectura de ese momento: los detalles quedan congelados ahí. */
+  congelado: { r: AnalisisTramo; lectura: number | null } | null;
   pendiente: boolean;
   tono: Tono;
 }
@@ -72,6 +74,7 @@ const estado: Estado = {
   afinadas: new Set(),
   ultimo: null,
   lectura: null,
+  congelado: null,
   pendiente: false,
   tono: "apagado",
 };
@@ -230,6 +233,7 @@ function recibir(bloque: Float32Array): void {
   if (!r) return;
   estado.ultimo = r;
   estado.lectura = estado.suavizador.agregar(r.activa, r.f0[estado.metodo]?.f0_hz ?? null);
+  if (r.activa && r.f0[estado.metodo]?.f0_hz) estado.congelado = { r, lectura: estado.lectura };
   if (!estado.pendiente) {
     estado.pendiente = true;
     requestAnimationFrame(() => {
@@ -353,19 +357,31 @@ function dibujarDetalles(): void {
   $("d-compuerta").textContent = r ? (r.activa ? "Abierta" : "Cerrada") : "—";
   $("d-compuerta").dataset.abierta = String(!!r?.activa);
 
+  // Estimadores y lectura: se quedan con el último tramo que tuvo nota clara, para poder leerlos.
+  const c = estado.congelado;
+  const enVivo = !!c && c.r === r;
+  const rotulo = !c
+    ? "Sin lecturas todavía"
+    : enVivo
+      ? "En vivo"
+      : "Congelado en la última nota clara";
+  for (const p of document.querySelectorAll<HTMLElement>(".d-vivo")) {
+    p.textContent = rotulo;
+    p.dataset.vivo = String(enVivo);
+  }
   for (const m of METODOS) {
     const fila = $(`d-${m}`);
     const celdas = fila.querySelectorAll("td");
-    const f0 = r?.f0[m]?.f0_hz ?? null;
-    const claridad = r?.f0[m]?.claridad ?? null;
+    const f0 = c?.r.f0[m]?.f0_hz ?? null;
+    const claridad = c?.r.f0[m]?.claridad ?? null;
     celdas[0].textContent = f0 ? `${num(f0, 2)} Hz` : "—";
     celdas[1].textContent = f0 ? aNota(f0, P.referencia_la4_hz).nombre : "—";
     celdas[2].textContent = f0 && claridad !== null ? num(claridad, 2) : "—";
     fila.classList.toggle("elegido", m === estado.metodo);
   }
-  const crudo = r?.f0[estado.metodo]?.f0_hz;
+  const crudo = c?.r.f0[estado.metodo]?.f0_hz;
   $("d-crudo").textContent = crudo ? `${num(crudo, 2)} Hz` : "—";
-  $("d-mediana").textContent = estado.lectura ? `${num(estado.lectura, 2)} Hz` : "—";
+  $("d-mediana").textContent = c?.lectura ? `${num(c.lectura, 2)} Hz` : "—";
 }
 
 el.detalles.addEventListener("toggle", dibujarDetalles);

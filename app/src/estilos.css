@@ -745,3 +745,21 @@ code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size:
 }
 
 .minus { text-transform: none; letter-spacing: 0.04em; }
+
+/* Detalles congelados: el rótulo dice si los estimadores van en vivo o muestran la última nota clara. */
+.d-vivo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: -0.35rem 0 0.75rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  color: var(--hueso-2);
+}
+.d-vivo::before {
+  content: "";
+  width: 1.4rem;
+  border-top: 2px dashed var(--hueso-2);
+}
+.d-vivo[data-vivo="true"] { color: var(--hueso); }
+.d-vivo[data-vivo="true"]::before { border-top-style: solid; border-color: var(--hueso); }
