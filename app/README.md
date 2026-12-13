@@ -31,6 +31,8 @@ El micrófono solo funciona en `localhost` o con HTTPS. En el celular, lo más s
 | `src/audio/analizador.ts` | Cadena en vivo: filtra la señal continua y analiza un tramo por cada bloque de `salto` muestras | 4.1, 4.2 |
 | `src/audio/microfono.ts`, `public/captura-worklet.js` | Captura con `AudioWorklet` | — |
 | `src/main.ts`, `index.html`, `src/estilos.css` | Interfaz | 4.6 |
+| `src/ui/espectro.ts` | Banda de espectro del tramo: continuo gris y líneas de emisión de f0 y sus armónicos | — |
+| `src/ui/carril.ts` | Línea de lectura del carril de cents, con resorte amortiguado | — |
 | `scripts/procesar_wav.ts`, `scripts/wav.ts` | Procesa un conjunto de WAV con el mismo código y escribe el CSV por tramo | 5.5 |
 
 **Función de diferencia de YIN.** Se calcula con FFT, no con la suma directa: $d(\tau) = E_0 + E(\tau) - 2r(\tau)$, con las energías por sumas acumuladas y la correlación cruzada $r(\tau)$ por FFT. Es la misma suma del contrato, en $O(N\log N)$ en vez de $O(N\,\tau_\text{max})$, y es lo que permite correr YIN en vivo a 94 tramos por segundo. Hay una prueba que la compara con la suma directa.
@@ -39,10 +41,15 @@ El micrófono solo funciona en `localhost` o con HTTPS. En el celular, lo más s
 
 ## Interfaz
 
+El diseño trata el afinador como un espectrógrafo: el sonido se ve como líneas de emisión sobre un continuo gris, y la lectura se registra contra un carril calibrado. El sistema visual está en [`DESIGN.md`](../DESIGN.md) y el producto en [`PRODUCT.md`](../PRODUCT.md).
+
+- **Espectro:** el |X(f)| del último tramo, de 25 Hz a 2 kHz en escala logarítmica. La fundamental es la línea doble amarilla (sodio, 589 nm) y los armónicos 2f0 … 7f0 van del rojo al violeta, como la luz: a mayor frecuencia, menor longitud de onda. Sin micrófono, el espectro muestra en discontinuo los armónicos de La2 como referencia.
+- **Placa:** la nota en grande, los cents y, en modo instrumento, la cuerda y la nota que se oye. Debajo, el estado en texto con flecha: «Bajo: sube la afinación» (naranja, 615 nm), «Alto: baja la afinación» (cian, 486 nm) o «Afinado» (verde, 546 nm).
+- **Carril de cents:** de −50 a +50, con la zona de ±5 cents. La línea de lectura llega a su sitio con un resorte de un solo rebote, y se duplica al afinar. Con `prefers-reduced-motion` no hay animaciones.
 - **Cromático:** la nota más cercana y los cents respecto a ella.
-- **Instrumento:** el instrumento y la afinación salen de `afinaciones.json`. La cuerda se detecta con histéresis, y los cents se muestran respecto a la nota de la cuerda.
-- **Afinado:** $|c| \le 5$ cents. El medidor va de −50 a +50 cents.
-- **Detalles técnicos:** se puede elegir el método (YIN por defecto) y N (2048, 4096 u 8192). Muestra la frecuencia de muestreo, el RMS, la entropía H, el estado de la compuerta y la f0 de los tres métodos a la vez, lo que sirve para la sustentación.
+- **Instrumento:** el instrumento y la afinación salen de `afinaciones.json`. La cuerda se detecta con histéresis, y los cents se miden respecto a la nota de la cuerda. Las cuerdas que ya llegaron a ±5 cents quedan marcadas con una línea doble verde.
+- **Detalles técnicos:** se puede elegir el método (YIN por defecto) y N (2048, 4096 u 8192). Muestran la frecuencia de muestreo, el RMS y la entropía H frente a sus umbrales, el estado de la compuerta, la f0 de los tres métodos a la vez, y la f0 del último tramo junto a la lectura suavizada por la mediana. Sirven para la sustentación.
+- **Proyector:** en pantallas anchas, a la izquierda hay un riel con los controles y una leyenda que explica el espectro y los colores.
 
 ## Validación cruzada con Python (contrato 6)
 

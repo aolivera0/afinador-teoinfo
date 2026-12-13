@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T06:15:22.843042+00:00",
+  "title": "Design System: Afinador",
+  "extensions": {
+    "colorMeta": {
+      "carbon": {
+        "role": "neutral",
+        "displayName": "Carbón",
+        "canonical": "#1b1c1e",
+        "tonalRamp": [
+          "oklch(15% 0.002 264.5)",
+          "oklch(26% 0.003 264.5)",
+          "oklch(38% 0.003 264.5)",
+          "oklch(49% 0.004 264.5)",
+          "oklch(61% 0.004 264.5)",
+          "oklch(72% 0.003 264.5)",
+          "oklch(84% 0.003 264.5)",
+          "oklch(95% 0.002 264.5)"
+        ]
+      },
+      "carbon-2": {
+        "role": "neutral",
+        "displayName": "Carbón 2",
+        "canonical": "#212225",
+        "tonalRamp": [
+          "oklch(15% 0.003 271.2)",
+          "oklch(26% 0.004 271.2)",
+          "oklch(38% 0.005 271.2)",
+          "oklch(49% 0.005 271.2)",
+          "oklch(61% 0.005 271.2)",
+          "oklch(72% 0.005 271.2)",
+          "oklch(84% 0.004 271.2)",
+          "oklch(95% 0.003 271.2)"
+        ]
+      },
+      "ceniza": {
+        "role": "neutral",
+        "displayName": "Ceniza",
+        "canonical": "#26272a",
+        "tonalRamp": [
+          "oklch(15% 0.003 271.2)",
+          "oklch(26% 0.004 271.2)",
+          "oklch(38% 0.005 271.2)",
+          "oklch(49% 0.005 271.2)",
+          "oklch(61% 0.005 271.2)",
+          "oklch(72% 0.005 271.2)",
+          "oklch(84% 0.004 271.2)",
+          "oklch(95% 0.003 271.2)"
+        ]
+      },
+      "filo": {
+        "role": "neutral",
+        "displayName": "Filo",
+        "canonical": "#3b3c40",
+        "tonalRamp": [
+          "oklch(15% 0.004 274.8)",
+          "oklch(26% 0.005 274.8)",
+          "oklch(38% 0.006 274.8)",
+          "oklch(49% 0.007 274.8)",
+          "oklch(61% 0.007 274.8)",
+          "oklch(72% 0.006 274.8)",
+          "oklch(84% 0.005 274.8)",
+          "oklch(95% 0.004 274.8)"
+        ]
+      },
+      "hueso": {
+        "role": "neutral",
+        "displayName": "Hueso",
+        "canonical": "#e8e2d3",
+        "tonalRamp": [
+          "oklch(15% 0.012 88.7)",
+          "oklch(26% 0.015 88.7)",
+          "oklch(38% 0.017 88.7)",
+          "oklch(49% 0.020 88.7)",
+          "oklch(61% 0.020 88.7)",
+          "oklch(72% 0.017 88.7)",
+          "oklch(84% 0.015 88.7)",
+          "oklch(95% 0.012 88.7)"
+        ]
+      },
+      "hueso-2": {
+        "role": "neutral",
+        "displayName": "Hueso 2",
+        "canonical": "#a9a497",
+        "tonalRamp": [
+          "oklch(15% 0.011 89.4)",
+          "oklch(26% 0.013 89.4)",
+          "oklch(38% 0.016 89.4)",
+          "oklch(49% 0.018 89.4)",
+          "oklch(61% 0.018 89.4)",
+          "oklch(72% 0.016 89.4)",
+          "oklch(84% 0.013 89.4)",
+          "oklch(95% 0.011 89.4)"
+        ]
+      },
+      "sodio": {
+        "role": "primary",
+        "displayName": "Sodio",
+        "canonical": "#ffd200",
+        "tonalRamp": [
+          "oklch(15% 0.101 93.1)",
+          "oklch(26% 0.124 93.1)",
+          "oklch(38% 0.146 93.1)",
+          "oklch(49% 0.168 93.1)",
+          "oklch(61% 0.168 93.1)",
+          "oklch(72% 0.146 93.1)",
+          "oklch(84% 0.124 93.1)",
+          "oklch(95% 0.101 93.1)"
+        ]
+      },
+      "verde": {
+        "role": "secondary",
+        "displayName": "Verde afinado",
+        "canonical": "#3cff5a",
+        "tonalRamp": [
+          "oklch(15% 0.144 145.0)",
+          "oklch(26% 0.176 145.0)",
+          "oklch(38% 0.208 145.0)",
+          "oklch(49% 0.240 145.0)",
+          "oklch(61% 0.240 145.0)",
+          "oklch(72% 0.208 145.0)",
+          "oklch(84% 0.176 145.0)",
+          "oklch(95% 0.144 145.0)"
+        ]
+      },
+      "naranja": {
+        "role": "secondary",
+        "displayName": "Naranja bajo",
+        "canonical": "#ff7a00",
+        "tonalRamp": [
+          "oklch(15% 0.107 50.5)",
+          "oklch(26% 0.131 50.5)",
+          "oklch(38% 0.154 50.5)",
+          "oklch(49% 0.178 50.5)",
+          "oklch(61% 0.178 50.5)",
+          "oklch(72% 0.154 50.5)",
+          "oklch(84% 0.131 50.5)",
+          "oklch(95% 0.107 50.5)"
+        ]
+      },
+      "cian": {
+        "role": "secondary",
+        "displayName": "Cian alto",
+        "canonical": "#00b7ff",
+        "tonalRamp": [
+          "oklch(15% 0.089 235.9)",
+          "oklch(26% 0.109 235.9)",
+          "oklch(38% 0.129 235.9)",
+          "oklch(49% 0.148 235.9)",
+          "oklch(61% 0.148 235.9)",
+          "oklch(72% 0.129 235.9)",
+          "oklch(84% 0.109 235.9)",
+          "oklch(95% 0.089 235.9)"
+        ]
+      }
+    },
+    "spectralLines": [
+      {
+        "nm": 656,
+        "hex": "#ff2a2a",
+        "role": "2f₀ (solo canvas y leyenda)"
+      },
+      {
+        "nm": 615,
+        "hex": "#ff7a00",
+        "role": "3f₀; token naranja = bajo"
+      },
+      {
+        "nm": 589,
+        "hex": "#ffd200",
+        "role": "f₀, siempre doble; token sodio"
+      },
+      {
+        "nm": 546,
+        "hex": "#3cff5a",
+        "role": "4f₀; token verde = afinado"
+      },
+      {
+        "nm": 486,
+        "hex": "#00b7ff",
+        "role": "5f₀; token cian = alto"
+      },
+      {
+        "nm": 436,
+        "hex": "#4d5cff",
+        "role": "6f₀ (solo canvas)"
+      },
+      {
+        "nm": 405,
+        "hex": "#9a4dff",
+        "role": "7f₀ (solo canvas)"
+      }
+    ],
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display / Nota",
+        "purpose": "Solo el nombre de la nota en la placa; clamp(9rem, 14vw, 15rem) desde 60rem. Octava en hueso 2 a ~1/3."
+      },
+      "headline": {
+        "displayName": "Valor",
+        "purpose": "Cifras de frecuencia, objetivo y cents; clamp(2rem, 3vw, 3rem) desde 60rem."
+      },
+      "title": {
+        "displayName": "Estado",
+        "purpose": "Frase de estado en mayúsculas, 1.375rem desde 60rem. Controles: marca 0.32em, botón 0.22em (600), detalles 0.24em, modo 0.18em."
+      },
+      "body": {
+        "displayName": "Cuerpo",
+        "purpose": "Texto corrido y leyenda, cifras tabulares."
+      },
+      "label": {
+        "displayName": "Rótulo",
+        "purpose": "Rótulos de cifras, selectores y módulos en hueso 2, mayúsculas."
+      }
+    },
+    "shadows": [
+      {
+        "name": "halo-emision",
+        "value": "0 0 0.7rem var(--tono)",
+        "purpose": "Solo la línea de lectura viva del carril."
+      },
+      {
+        "name": "halo-f0",
+        "value": "canvas shadowBlur 10px #ffd200",
+        "purpose": "Solo la fundamental en la banda de espectro."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Transiciones de color, borde, alto y opacidad (0.2–0.3s)."
+      },
+      {
+        "name": "resorte-lectura",
+        "value": "k = 220 s^-2, zeta ≈ 0.5 (rAF sobre --pos)",
+        "purpose": "La línea de lectura aterriza con un solo rebote."
+      },
+      {
+        "name": "reposo-respira",
+        "value": "sin(t/1900 + 1.3h), cuadro cada ~50ms",
+        "purpose": "Armónicos de referencia de La2 en el espectro sin micrófono."
+      },
+      {
+        "name": "encendido",
+        "value": "1.4s var(--ease), fondo desde color-mix(tono 26%)",
+        "purpose": "Al cambiar el tono del estado."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition/animation: none; resorte salta; reposo quieto",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "proyector",
+        "value": "60rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón de micrófono",
+      "kind": "button",
+      "refersTo": "boton-microfono",
+      "description": "Único botón relleno: activa o detiene la captura.",
+      "html": "<button class=\"ds-mic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\"/><path d=\"M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7\"/></svg><span>Activar micrófono</span></button>",
+      "css": ":host{--carbon:#1b1c1e;--carbon-2:#212225;--ceniza:#26272a;--filo:#3b3c40;--hueso:#e8e2d3;--hueso-2:#a9a497;--sodio:#ffd200;--verde:#3cff5a;--naranja:#ff7a00;--cian:#00b7ff;--ease:cubic-bezier(0.16,1,0.3,1);}.ds-mic{appearance:none;display:flex;align-items:center;justify-content:center;gap:0.6rem;width:100%;min-height:3.25rem;border:1px solid var(--hueso);border-radius:0;background:var(--hueso);color:var(--carbon);font:600 1rem \"Sofia Sans Condensed\", \"Roboto Condensed\", \"Arial Narrow\", sans-serif;letter-spacing:0.22em;text-transform:uppercase;cursor:pointer;transition:background-color .25s var(--ease),color .25s var(--ease);}.ds-mic svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:1.6;}.ds-mic:hover{background:#fff8e8;}.ds-mic:active{background:var(--carbon);color:var(--hueso);}.ds-mic:focus-visible{outline:1px dashed var(--hueso);outline-offset:3px;}"
+    },
+    {
+      "name": "Botón de micrófono activo",
+      "kind": "button",
+      "refersTo": "boton-microfono-activo",
+      "description": "Estado escuchando: se invierte a carbón con filo hueso.",
+      "html": "<button class=\"ds-mic-on\">Detener micrófono</button>",
+      "css": ":host{--carbon:#1b1c1e;--carbon-2:#212225;--ceniza:#26272a;--filo:#3b3c40;--hueso:#e8e2d3;--hueso-2:#a9a497;--sodio:#ffd200;--verde:#3cff5a;--naranja:#ff7a00;--cian:#00b7ff;--ease:cubic-bezier(0.16,1,0.3,1);}.ds-mic-on{appearance:none;width:100%;min-height:3.25rem;border:1px solid var(--hueso);border-radius:0;background:var(--carbon);color:var(--hueso);font:600 1rem \"Sofia Sans Condensed\", \"Roboto Condensed\", \"Arial Narrow\", sans-serif;letter-spacing:0.22em;text-transform:uppercase;cursor:pointer;}.ds-mic-on:hover{background:#2a2a2b;}.ds-mic-on:focus-visible{outline:1px dashed var(--hueso);outline-offset:3px;}"
+    },
+    {
+      "name": "Modo",
+      "kind": "nav",
+      "refersTo": "modo-opcion",
+      "description": "Interruptor segmentado Cromático / Instrumento.",
+      "html": "<div class=\"ds-modo\" role=\"radiogroup\"><button role=\"radio\" aria-checked=\"true\">Cromático</button><button role=\"radio\" aria-checked=\"false\">Instrumento</button></div>",
+      "css": ":host{--carbon:#1b1c1e;--carbon-2:#212225;--ceniza:#26272a;--filo:#3b3c40;--hueso:#e8e2d3;--hueso-2:#a9a497;--sodio:#ffd200;--verde:#3cff5a;--naranja:#ff7a00;--cian:#00b7ff;--ease:cubic-bezier(0.16,1,0.3,1);}.ds-modo{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--filo);background:var(--carbon);}.ds-modo button{appearance:none;border:0;background:transparent;color:var(--hueso-2);padding:0.7rem 0.5rem;font:500 0.9375rem \"Sofia Sans Condensed\", \"Roboto Condensed\", \"Arial Narrow\", sans-serif;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;}.ds-modo button+button{border-left:1px solid var(--filo);}.ds-modo button:hover{color:var(--hueso);}.ds-modo button:focus-visible{outline:1px dashed var(--hueso);outline-offset:3px;}.ds-modo button[aria-checked=true]{background:var(--hueso);color:var(--carbon);}"
+    },
+    {
+      "name": "Selector",
+      "kind": "input",
+      "refersTo": "selector",
+      "description": "Select de instrumento, afinación, método o tramo N, con rótulo encima.",
+      "html": "<label class=\"ds-label\">Instrumento <select class=\"ds-select\"><option>Guitarra</option></select></label>",
+      "css": ":host{--carbon:#1b1c1e;--carbon-2:#212225;--ceniza:#26272a;--filo:#3b3c40;--hueso:#e8e2d3;--hueso-2:#a9a497;--sodio:#ffd200;--verde:#3cff5a;--naranja:#ff7a00;--cian:#00b7ff;--ease:cubic-bezier(0.16,1,0.3,1);}.ds-label{display:grid;gap:0.3rem;color:var(--hueso-2);font:400 0.75rem \"Sofia Sans Condensed\", \"Roboto Condensed\", \"Arial Narrow\", sans-serif;letter-spacing:0.2em;text-transform:uppercase;}.ds-select{appearance:none;width:100%;min-height:2.75rem;padding:0.55rem 2rem 0.55rem 0.7rem;border:1px solid var(--filo);border-radius:0;background:var(--carbon-2) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23e8e2d3' stroke-width='1.2'/%3E%3C/svg%3E\") no-repeat right 0.75rem center/0.7rem;color:var(--hueso);font:400 1rem \"Sofia Sans Condensed\", \"Roboto Condensed\", \"Arial Narrow\", sans-serif;letter-spacing:0.04em;text-transform:none;}.ds-select:hover{border-color:var(--hueso-2);}.ds-select:focus-visible{outline:1px dashed var(--hueso);outline-offset:3px;}"
+    },
+    {
+      "name": "Placa de la nota",
+      "kind": "card",
+      "refersTo": "placa",
+      "description": "Superficie ceniza con la nota gigante, cents y estado.",
+      "html": "<section class=\"ds-placa\"><div class=\"ds-nota\">La<span>4</span></div><p class=\"ds-cents\"><small>Cents</small>+3</p><p class=\"ds-estado\">Afinado</p></section>",
+      "css": ":host{--carbon:#1b1c1e;--carbon-2:#212225;--ceniza:#26272a;--filo:#3b3c40;--hueso:#e8e2d3;--hueso-2:#a9a497;--sodio:#ffd200;--verde:#3cff5a;--naranja:#ff7a00;--cian:#00b7ff;--ease:cubic-bezier(0.16,1,0.3,1);}.ds-placa{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:1rem;padding:0.25rem 1rem 0;border:1px solid rgb(60 255 90/0.55);background:var(--ceniza);color:var(--hueso);font-family:\"Sofia Sans Condensed\", \"Roboto Condensed\", \"Arial Narrow\", sans-serif;}.ds-nota{font-size:7.5rem;line-height:0.86;letter-spacing:-0.03em;}.ds-nota span{color:var(--hueso-2);font-size:2.75rem;letter-spacing:0;}.ds-cents{margin:0.75rem 0 0;align-self:start;text-align:right;font-size:2rem;line-height:1;}.ds-cents small{display:block;color:var(--hueso-2);font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;}.ds-estado{grid-column:1/-1;margin:0.4rem -1rem 0;padding:0.7rem 1rem;border-top:1px solid var(--verde);color:var(--verde);font-weight:500;font-size:1.0625rem;letter-spacing:0.1em;text-transform:uppercase;}"
+    },
+    {
+      "name": "Carril de cents",
+      "kind": "custom",
+      "refersTo": "carril",
+      "description": "Escala ±50 cents con zona ±5, cero doble y línea de lectura (aquí afinada, doble).",
+      "html": "<div class=\"ds-carril\"><i class=\"ds-tic\" style=\"left:0\"></i><i class=\"ds-tic\" style=\"left:25%\"></i><i class=\"ds-tic\" style=\"left:75%\"></i><i class=\"ds-tic\" style=\"left:100%\"></i><div class=\"ds-zona\"></div><div class=\"ds-cero\"></div><div class=\"ds-linea\"></div></div>",
+      "css": ":host{--carbon:#1b1c1e;--carbon-2:#212225;--ceniza:#26272a;--filo:#3b3c40;--hueso:#e8e2d3;--hueso-2:#a9a497;--sodio:#ffd200;--verde:#3cff5a;--naranja:#ff7a00;--cian:#00b7ff;--ease:cubic-bezier(0.16,1,0.3,1);}.ds-carril{position:relative;height:3.75rem;margin:1.6rem 0.5rem 0;border-top:1px solid var(--hueso);background:var(--carbon);}.ds-tic{position:absolute;top:0;width:1px;height:1.05rem;background:var(--hueso);}.ds-zona{position:absolute;left:45%;width:10%;top:-0.5rem;height:1rem;border:1px solid rgb(60 255 90/0.7);}.ds-cero{position:absolute;left:50%;top:-1.1rem;width:5px;height:2.2rem;transform:translateX(-2px);border-left:1px solid var(--hueso);border-right:1px solid var(--hueso);}.ds-linea{position:absolute;left:52%;top:-1.6rem;width:2px;height:3.2rem;margin-left:-4px;background:var(--verde);box-shadow:0 0 0.7rem var(--verde);}.ds-linea::before{content:'';position:absolute;top:0;bottom:0;left:5px;width:2px;background:var(--verde);}"
+    },
+    {
+      "name": "Línea sin señal",
+      "kind": "custom",
+      "refersTo": "carril",
+      "description": "Estado de la línea de lectura cuando la compuerta está cerrada: discontinua, corta, sin halo.",
+      "html": "<div class=\"ds-carril-v\"><div class=\"ds-apagada\"></div></div>",
+      "css": ":host{--carbon:#1b1c1e;--carbon-2:#212225;--ceniza:#26272a;--filo:#3b3c40;--hueso:#e8e2d3;--hueso-2:#a9a497;--sodio:#ffd200;--verde:#3cff5a;--naranja:#ff7a00;--cian:#00b7ff;--ease:cubic-bezier(0.16,1,0.3,1);}.ds-carril-v{position:relative;height:3rem;margin-top:1.6rem;border-top:1px solid var(--hueso);background:var(--carbon);}.ds-apagada{position:absolute;left:50%;top:-0.8rem;width:2px;height:1.6rem;opacity:0.45;background:repeating-linear-gradient(to bottom,var(--hueso-2) 0 4px,transparent 4px 7px);}"
+    },
+    {
+      "name": "Módulo de detalles",
+      "kind": "card",
+      "refersTo": "modulo",
+      "description": "Celda de la cuadrícula técnica con rótulo, dato y medidor con umbral.",
+      "html": "<section class=\"ds-mod\"><h2>Nivel RMS</h2><p>−32,4 dBFS</p><div class=\"ds-medida\"><i></i><b></b></div><small>Umbral −50 dBFS</small></section>",
+      "css": ":host{--carbon:#1b1c1e;--carbon-2:#212225;--ceniza:#26272a;--filo:#3b3c40;--hueso:#e8e2d3;--hueso-2:#a9a497;--sodio:#ffd200;--verde:#3cff5a;--naranja:#ff7a00;--cian:#00b7ff;--ease:cubic-bezier(0.16,1,0.3,1);}.ds-mod{padding:0.7rem 0.8rem 0.8rem;border:1px solid var(--filo);background:var(--carbon);color:var(--hueso);font-family:\"Sofia Sans Condensed\", \"Roboto Condensed\", \"Arial Narrow\", sans-serif;}.ds-mod h2{margin:0 0 0.35rem;color:var(--hueso-2);font-weight:400;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;}.ds-mod p{margin:0;font-size:1.5rem;line-height:1.2;}.ds-mod small{display:block;margin-top:0.3rem;color:var(--hueso-2);font-size:0.8125rem;}.ds-medida{position:relative;height:0.75rem;margin-top:0.5rem;border-bottom:1px solid var(--filo);}.ds-medida i{position:absolute;left:0;bottom:0;height:2px;width:62%;background:var(--hueso);}.ds-medida b{position:absolute;bottom:-1px;left:40%;width:1px;height:0.75rem;background:var(--hueso);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La placa del espectrógrafo",
+    "overview": "El afinador es un espectrógrafo de laboratorio, no un dial. El sonido aparece como líneas de emisión finas sobre un continuo carbón en bandas, y la lectura se registra contra un carril calibrado con tics, cero doble y zona de tolerancia. Todo lo que no es luz es hueso sobre carbón: leyendas, filos de un píxel, rótulos con tracking amplio. El color existe solo como longitud de onda, y cada color tiene un significado físico fijo.\n\nLa pantalla se lee igual en un celular sobre el atril que en un proyector: una nota gigante en la placa, una línea que aterriza con un rebote sobre el carril de cents, y un estado que dice en palabras hacia dónde girar la clavija. Lo técnico (compuerta, tramo N, tres estimadores) vive plegado debajo, en módulos de cuadrícula con la misma gramática.\n\nRechaza el dial con aguja verde sobre fondo negro de los afinadores comerciales, los degradados de neón, las tarjetas redondeadas con sombra y cualquier color decorativo que no corresponda a una línea espectral.",
+    "keyCharacteristics": [
+      "Continuo carbón con bandas verticales procedimentales, en el fondo y en el canvas del espectro.",
+      "Una sola grotesca condensada, ordenada por tracking y peso, no por familias.",
+      "Color solo como líneas finas de siete longitudes de onda (405–656 nm).",
+      "El estado se codifica por forma de línea: sólida viva, discontinua sin señal, doble afinado.",
+      "Filos de 1px, cero radios; el único círculo son los terminales del riel."
+    ],
+    "rules": [
+      {
+        "name": "The Longitud de Onda Rule",
+        "body": "Un color de acento solo aparece como línea fina, borde o texto de estado, y cada uno significa una sola cosa física: sodio = f₀, naranja = bajo, cian = alto, verde = afinado. Ningún color de acento rellena una superficie.",
+        "section": "colors"
+      },
+      {
+        "name": "The Forma de Línea Rule",
+        "body": "El estado nunca depende solo del color: sólida y con halo = lectura viva; discontinua en hueso 2 = sin señal; doble = afinado (y la f₀ siempre es doble). Esto se repite en el carril, en las cuerdas, en la leyenda, en la compuerta de los detalles y en el reposo del espectro.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tracking Ranks Rule",
+        "body": "Más importancia de control = más tracking, no otra familia: rótulo 0.2em, botón 0.22em, marca 0.32em; las lecturas (nota, cifras) van sin tracking o negativo. Los símbolos científicos (f₀) salen de las mayúsculas con `.minus`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Solo Brilla la Luz Rule",
+        "body": "Un halo solo pertenece a una línea de emisión; ningún botón, panel ni texto proyecta sombra.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar color de acento solo como línea, borde o texto de estado: sodio para f₀, naranja para bajo, cian para alto, verde para afinado.",
+      "Do codificar el estado también por forma: sólida viva, discontinua sin señal, doble afinado.",
+      "Do dibujar la f₀ siempre como línea doble en sodio (#ffd200).",
+      "Do separar grupos con filos de 1px (#3b3c40) y mantener cero radios.",
+      "Do jerarquizar con tracking y peso de Sofia Sans Condensed: rótulos a 0.75rem y 0.2em en hueso 2.",
+      "Do respetar `prefers-reduced-motion`: el resorte salta y el espectro en reposo queda quieto."
+    ],
+    "donts": [
+      "Don't dibujar un dial con aguja verde sobre fondo negro.",
+      "Don't rellenar superficies con colores de acento ni usar degradados de color fuera del continuo gris.",
+      "Don't usar radios, tarjetas con sombra ni sombras estructurales; el halo es solo de las líneas de emisión.",
+      "Don't introducir una segunda familia tipográfica para la interfaz (el monoespaciado solo vale para rutas de archivo en `code`).",
+      "Don't asignar a una longitud de onda un significado distinto del suyo ni usar el verde para algo que no sea «afinado»."
+    ]
+  }
+}

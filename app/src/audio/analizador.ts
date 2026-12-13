@@ -12,6 +12,8 @@ export class AnalizadorEnVivo {
   private readonly filtro: PasaAltas;
   private readonly historia: Float64Array;
   private llenas = 0;
+  /** Último tramo analizado (filtrado y sin media), para dibujar su espectro. */
+  ultimoTramo: Float64Array | null = null;
 
   constructor(fs: number, p: Parametros, N: number) {
     this.fs = fs;
@@ -41,6 +43,7 @@ export class AnalizadorEnVivo {
     this.llenas = Math.min(N, this.llenas + n);
     if (this.llenas < N) return null;
     const tramo = extraerTramo(this.historia, 0, N, this.p.preprocesado.quitar_media);
+    this.ultimoTramo = tramo;
     return analizarTramo(tramo, this.fs, this.p, metodos);
   }
 }

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "app/index.html"
+        ],
+        "createdAt": "2026-12-13T06:07:18.100Z",
+        "reason": "h1/h2 son rótulos pequeños con tracking según la gramática del mundo (una grotesca ordenada por tracking); el salto de jerarquía lo da la nota de 7,5–15rem definida en CSS, que el detector estático no ve"
+      }
+    ]
+  }
+}
